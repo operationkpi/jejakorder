@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JejakOrder</title>
 <meta name="claude:search" content="JejakOrder is a dark mobile web app for tracking food distribution orders. Search by customer name or sales order number to see each order's item, dates and process status on a step tracker. Electric blue and red on near-black charcoal cards, like a parcel tracking app.">
-<meta name="theme-color" content="#07080B">
+<meta name="theme-color" content="#030305">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JejakOrder">
@@ -20,13 +20,13 @@
    COLOUR and TYPE: near-black ground, charcoal rounded cards, electric blue primary (filled with glow, or outlined),
    red for closed/alert; soft rounded inputs and chips; Poppins
    LAYOUT: single column, max 560px, sticky search on top */
-:root{--bg:#07080B;--card:#14151A;--card2:#1B1D23;--field:#1E2027;--line:#262830;--ink:#F2F3F7;--mute:#8E919C;--dim:#5E616B;
-  --bl:#1F5BFF;--bl2:#4C7DFF;--blg:rgba(31,91,255,.45);--bls:rgba(31,91,255,.14);
-  --rd:#E8262C;--rd2:#FF5A5F;--rdg:rgba(232,38,44,.4);--rds:rgba(232,38,44,.14);color-scheme:dark}
+:root{--bg:#030305;--card:#0D0E12;--card2:#14151A;--field:#16171C;--line:#1D1F25;--ink:#F2F3F7;--mute:#8E919C;--dim:#5E616B;
+  --bl:#1646D6;--bl2:#3D6BEB;--blg:rgba(22,70,214,.4);--bls:rgba(22,70,214,.14);
+  --rd:#C81E24;--rd2:#FF5A5F;--rdg:rgba(200,30,36,.38);--rds:rgba(200,30,36,.14);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:15px/1.5 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom);
-  background:radial-gradient(120% 60% at 100% 0,rgba(31,91,255,.10),transparent 60%),var(--bg);background-attachment:fixed}
+  background:radial-gradient(120% 60% at 100% 0,rgba(22,70,214,.07),transparent 60%),var(--bg);background-attachment:fixed}
 button,input{font:inherit;color:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 header{padding:calc(18px + env(safe-area-inset-top)) 0 10px}
@@ -49,7 +49,7 @@ header{padding:calc(18px + env(safe-area-inset-top)) 0 10px}
 .sugg.on{display:block}
 .sugg button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 16px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--line)}
 .sugg button:last-child{border-bottom:0}
-.sugg button.hi,.sugg button:hover{background:#23252d}
+.sugg button.hi,.sugg button:hover{background:#1c1d23}
 .sugg b{color:var(--bl2);font-weight:600}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:12px;margin-top:10px}
 .meta button{border:1px solid var(--bl);background:none;color:var(--bl2);border-radius:999px;padding:5px 14px;font-size:12px;cursor:pointer;min-height:32px}
@@ -114,7 +114,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bl2);outline-of
 <div class="wrap">
   <header>
     <div class="brand">
-      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1F5BFF"/><g fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"><circle cx="55.5" cy="31.5" r="6"/><path d="M55 37.5V52a11 11 0 0 1-11 11"/></g><circle cx="34.8" cy="63.6" r="3.2" fill="#fff"/><circle cx="25.6" cy="63.6" r="2.6" fill="#fff" opacity=".55"/></svg>
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1646D6"/><g fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"><circle cx="55.5" cy="31.5" r="6"/><path d="M55 37.5V52a11 11 0 0 1-11 11"/></g><circle cx="34.8" cy="63.6" r="3.2" fill="#fff"/><circle cx="25.6" cy="63.6" r="2.6" fill="#fff" opacity=".55"/></svg>
       <div><h1>Jejak<span>Order</span></h1><p>Lacak Order, By Kelola Pangan Indonesia</p></div>
     </div>
   </header>
