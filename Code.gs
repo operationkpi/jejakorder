@@ -10,8 +10,5 @@ function doGet() {
 }
 function getData() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  return {
-    so: ss.getSheetByName('SO Db').getDataRange().getDisplayValues(),
-    do: ss.getSheetByName('DO Db').getDataRange().getDisplayValues()
-  };
+  return { so: ss.getSheetByName('SO Db').getDataRange().getDisplayValues() };
 }
