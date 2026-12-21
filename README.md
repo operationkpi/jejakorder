@@ -11,11 +11,10 @@ https://spvgudangptkpi-blip.github.io/jejakorder/ (GitHub Pages from the main br
 If the app shows "Gagal memuat data": in the sheet open Extensions > Apps Script, paste Code.gs, add an HTML file named "index" with all of index.html, then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
 
 ## Status rules
-- No DO, SO Ditutup: Dibatalkan
-- No DO, SO Menunggu diproses: Menunggu diproses
-- No DO, SO Terproses / Sebagian diproses: shows the SO status as is
-- DO, no INV: Dalam Rencana Pengantaran
-- INV + Status Pengiriman filled: that status (Diterima, Reschedule, ...)
-- INV + batch, status blank: Dalam Pengantaran
-- INV, no batch, status blank: Dalam Rencana Pengantaran
-- Same SO many times in DO Db: the row whose tgl kirim (column A) is closest to today; blank dates count last.
+Only the "SO Db" sheet is read. Status comes from column N ("Update Proses"):
+- Blank: Menunggu diproses
+- Terproses: Terproses
+- "Tutup SO: <reason>" / "Tutup Inv: <reason>": shown as Tutup SO / Tutup Inv in red, with the reason in the card
+- Anything else: shown as written (in progress)
+
+Search by Customer or No SO. Other columns used: A SO No, B SO Date, D Cust, G Item, I Created.
