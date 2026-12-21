@@ -80,6 +80,10 @@ header{padding:calc(18px + env(safe-area-inset-top)) 0 10px}
 .x-rd .so::before{background:var(--rd);box-shadow:0 0 8px var(--rdg)}
 .x-mu .so::before{background:var(--dim);box-shadow:none}
 .cust{color:var(--mute);font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:16px}
+.r1b{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.r1b{padding-left:16px;margin-top:2px}
+.r1b .dt{color:var(--dim);font-size:12px}
+.amt{flex:none;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .pill{flex:0 1 auto;display:block;border-radius:999px;padding:3px 11px;font-size:11px;font-weight:500;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t-bl{background:var(--bl);color:#fff;box-shadow:0 3px 12px var(--blg)}
 .t-bo{border:1px solid var(--bl);color:var(--bl2);background:var(--bls)}
@@ -137,8 +141,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bl2);outline-of
 <script>
 {
 const CFG={sheet:'1jcwcr-CbxwmIwFvgkQKcWO9V_9yhpsMfJhLKlfCaH4w',soGid:0};
-/* SO Db columns (0-based): A SO No, B SO Date, D Cust, G Item, I Created, N Update Proses (status) */
-const COL={so:0,date:1,cust:3,item:6,created:8,status:13};
+/* SO Db columns (0-based): A SO No, B SO Date, C Total, D Cust, G Item, I Created, N Update Proses (status) */
+const COL={so:0,date:1,total:2,cust:3,item:6,created:8,status:13};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toUpperCase().replace(/\s+/g,'');
@@ -178,7 +182,7 @@ const fmtD=d=>d?d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'
 function build(raw){
   const orders=[],bySo=new Map(),c=COL;
   (raw.so||[]).forEach(r=>{const so=norm(r[c.so]);if(!so||so=='SONO'||bySo.has(so))return;
-    const o={so:String(r[c.so]).trim(),key:so,date:String(r[c.date]||'').trim(),cust:String(r[c.cust]||'').trim(),item:String(r[c.item]||'').trim(),created:String(r[c.created]||'').trim(),raw:String(r[c.status]||'').trim()};
+    const o={so:String(r[c.so]).trim(),key:so,date:String(r[c.date]||'').trim(),cust:String(r[c.cust]||'').trim(),total:String(r[c.total]||'').trim(),item:String(r[c.item]||'').trim(),created:String(r[c.created]||'').trim(),raw:String(r[c.status]||'').trim()};
     o.ts=createdTs(o.created)||(shortDate(o.date)||0)*1;o.st=status(o.raw);o.lc=low(o.cust);orders.push(o);bySo.set(so,o)});
   const custs=[...new Set(orders.map(o=>o.cust).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   return {orders,bySo,custs};
@@ -201,7 +205,7 @@ function card(o,focus){
     return `<div class="${c}"><i></i>${n}</div>`}).join('');
   const rows=[['Status',s.label],['Tgl order',o.date],['Item',o.item],['SO dibuat',o.created]].filter(r=>r[1]);
   const op=openSet.has(o.key);
-  return `<article class="card x-${s.x}${op?' open':''}"><button type="button" class="row1" data-k="${esc(o.key)}" aria-expanded="${op}"><div class="r1m"><div class="r1t"><span class="so">${esc(o.so)}</span><span class="pill t-${s.tone}" title="${esc(s.label)}">${esc(s.label)}</span></div><div class="cust">${esc(o.cust)}${o.date?' · '+esc(o.date):''}</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  return `<article class="card x-${s.x}${op?' open':''}"><button type="button" class="row1" data-k="${esc(o.key)}" aria-expanded="${op}"><div class="r1m"><div class="r1t"><span class="so">${esc(o.so)}</span><span class="pill t-${s.tone}" title="${esc(s.label)}">${esc(s.label)}</span></div><div class="cust">${esc(o.cust)}</div><div class="r1b"><span class="dt">${esc(o.date)}</span>${o.total?`<span class="amt">${esc(o.total)}</span>`:''}</div></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
   <div class="body">${s.why?`<div class="why"><b>${esc(s.label)}:</b> ${esc(s.why)}</div>`:''}<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><div class="track">${tr}</div></div></article>`}
 
 function showList(title,list,focusKey){

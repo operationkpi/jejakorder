@@ -17,4 +17,4 @@ Only the "SO Db" sheet is read. Status comes from column N ("Update Proses"):
 - "Tutup SO: <reason>" / "Tutup Inv: <reason>": shown as Tutup SO / Tutup Inv in red, with the reason in the card
 - Anything else: shown as written (in progress)
 
-Search by Customer or No SO. Other columns used: A SO No, B SO Date, D Cust, G Item, I Created.
+Search by Customer or No SO. Other columns used: A SO No, B SO Date, C Total (shown on the card), D Cust, G Item, I Created.
