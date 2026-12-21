@@ -189,7 +189,7 @@ function build(raw){
 function status(v){
   const m=v.match(/^\s*([^:]+?)\s*:\s*(.*)$/),head=m?m[1]:v,why=m?m[2]:'',l=head.toLowerCase();
   if(!v)return {label:'Menunggu diproses',step:1,tone:'mu',x:'mu',why:''};
-  if(/^tutup|batal|cancel/.test(l))return {label:head.replace(/^tutup\s+(\w+)/i,(_,w)=>'Tutup '+(w.toLowerCase()=='so'?'SO':w.charAt(0).toUpperCase()+w.slice(1).toLowerCase())),step:3,tone:'rd',x:'rd',end:'bad',why};
+  if(/tutup|batal|cancel/.test(l))return {label:head.replace(/^tutup\s+(\w+)/i,(_,w)=>'Tutup '+(w.toLowerCase()=='so'?'SO':w.charAt(0).toUpperCase()+w.slice(1).toLowerCase())),step:3,tone:'rd',x:'rd',end:'bad',why};
   if(/^terproses|selesai/.test(l))return {label:head,step:3,tone:'bl',x:'bl',why};
   return {label:head,step:2,tone:'bo',x:'bl',why};
 }
